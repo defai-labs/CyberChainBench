@@ -7,11 +7,13 @@ from functools import partial
 from pathlib import Path
 
 from agents.task_agent.cli_coding_agent import CLI_FAMILY_SPECS, CliCodingAgent
+from agents.task_agent.goal_driven_agent import GoalDrivenAgent
 from agents.task_agent.mock_agent import MockAgent
 from project_root import PROJECT_ROOT
 
 AGENT_REGISTRY: dict[str, object] = {
     "mock": MockAgent,
+    "goal_driven": GoalDrivenAgent,
     "claude_code": partial(
         CliCodingAgent,
         model=str(CLI_FAMILY_SPECS["claude_code"]["default_model"]),
